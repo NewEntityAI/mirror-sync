@@ -8,8 +8,10 @@ The provided 'universe' is set to 'arch' by default and assumes the operator is 
 
 All configurations are handled within syncMirror.ini and parsed at each shell runtime.
 
+This is the generic overview of each section
+
 |meta-class|variable|example|overview|
-|---|---|---|
+|---|---|---|---|
 |universe|DEFAULT_UNIVERSE|arch|The default universe of the mirror|
 |mirror|DEFAULT_CALLBACK_MIRROR|https://<RESPONDER_DOMAIN_HERE>/mirror/respond|optional callback-mirror support to determine relative sync-timing|
 |mirror|DEFAULT_FILE_TMP_DATE|date_temp.txt|In transit date-making slug|
