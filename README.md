@@ -17,7 +17,7 @@ This is the generic overview of each section
 |mirror|DEFAULT_FILE_TMP_DATE|date_temp.txt|In transit date-making slug|
 |mirror|DEFAULT_GROUP|www-data|The default public-gateway group|
 |mirror|DEFAULT_LAST_UPDATED|last_updated.txt|The name of the last updated mirror alert|
-|mirror|DEFAULT_MIRROR_LOCATION_PRIMARY|mirror.core.host/archlinux/|sync-based upstream primary mirror|
+|mirror|DEFAULT_MIRROR_LOCATION_PRIMARY|rsync://mirrors.ocf.berkeley.edu/archlinux/|sync-based upstream primary mirror|
 |mirror|DEFAULT_MIRROR_LOCATION_SECONDARY|mirror.core.host/archlinux/|sync-based upstream secondary mirror|
 |mirror|DEFAULT_MIRROR_OPERATOR|workerjim|The mirror user account that operates the autonomous mirrors|
 |mirror|DEFAULT_MIRROR_STORAGE|/mnt/mirror/archlinux/|standard production-storage facility|
