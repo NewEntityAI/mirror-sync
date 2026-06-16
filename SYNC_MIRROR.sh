@@ -316,122 +316,158 @@ run_operation_build_mirror() {
   printf "created-> %s\n" "${MIRROR_STORAGE}"
  fi
 
+
+
+
+export BRANCH_WSL="${DEFAULT_WSL}"
+
+## Deprecated
+#export BRANCH_COMMUNITY="${DEFAULT_COMMUNITY}"
+#export BRANCH_COMMUNITY_STAGING="${DEFAULT_COMMUNITY_STAGING}"
+#export BRANCH_COMMUNITY_TESTING="${DEFAULT_COMMUNITY_TESTING}"
+#export BRANCH_STAGING="${DEFAULT_STAGING}"
+#export BRANCH_TESTING="${DEFAULT_TESTING}"
+
+
  ## If they don't exist, create them
 
- ## "${MIRROR_STORAGE}core/os/x86_64"
- if [ -d "${MIRROR_STORAGE}core/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}core/os/x86_64"
+ ## "${MIRROR_STORAGE}${BRANCH_CORE}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_CORE}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE}"
  else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}core/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}core/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}core/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}core/os/x86_64"
- if [ -d "${MIRROR_STORAGE}core/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}core/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}core/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}core/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}core/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}core-staging/os/x86_64"
- if [ -d "${MIRROR_STORAGE}core-staging/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}core-staging/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}core-staging/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}core-staging/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}core-staging/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}core-testing/os/x86_64"
- if [ -d "${MIRROR_STORAGE}core-testing/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}core-testing/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}core-testing/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}core-testing/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}core-testing/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}extra/os/x86_64"
- if [ -d "${MIRROR_STORAGE}extra/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}extra/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}extra/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}extra/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}extra/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}gnome-unstable/os/x86_64"
- if [ -d "${MIRROR_STORAGE}gnome-unstable/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}gnome-unstable/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}gnome-unstable/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}gnome-unstable/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}gnome-unstable/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}images"
- if [ -d "${MIRROR_STORAGE}images" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}images"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}images"
-  sudo mkdir -p "${MIRROR_STORAGE}images"
-  printf "created-> %s\n" "${MIRROR_STORAGE}images"
- fi
- ## "${MIRROR_STORAGE}iso"
- if [ -d "${MIRROR_STORAGE}iso" ]; then
-  printf "creating-> %s\n" "${MIRROR_STORAGE}iso"
-  sudo mkdir -p "${MIRROR_STORAGE}iso"
-  printf "created-> %s\n" "${MIRROR_STORAGE}iso"
- else
-  sudo mkdir -p "${MIRROR_STORAGE}iso"
- fi
- ## "${MIRROR_STORAGE}kde-unstable/os/x86_64"
- if [ -d "${MIRROR_STORAGE}kde-unstable/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}kde-unstable/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}kde-unstable/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}kde-unstable/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}kde-unstable/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}multilib/os/x86_64"
- if [ -d "${MIRROR_STORAGE}multilib/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}multilib/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}multilib/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}multilib/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}multilib/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}multilib-staging/os/x86_64"
- if [ -d "${MIRROR_STORAGE}multilib-staging/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}multilib-staging/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}multilib-staging/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}multilib-staging/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}multilib-staging/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}multilib-testing/os/x86_64"
- if [ -d "${MIRROR_STORAGE}multilib-testing/os/x86_64" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}multilib-testing/os/x86_64"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}multilib-testing/os/x86_64"
-  sudo mkdir -p "${MIRROR_STORAGE}multilib-testing/os/x86_64"
-  printf "created-> %s\n" "${MIRROR_STORAGE}multilib-testing/os/x86_64"
- fi
- ## "${MIRROR_STORAGE}pool/packages"
- if [ -d "${MIRROR_STORAGE}pool/packages" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}pool/packages"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}pool/packages"
-  sudo mkdir -p "${MIRROR_STORAGE}pool/packages"
-  printf "created-> %s\n" "${MIRROR_STORAGE}pool/packages"
- fi
- ## "${MIRROR_STORAGE}wsl"
- if [ -d "${MIRROR_STORAGE}wsl" ]; then
-  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}wsl"
- else
-  printf "creating-> %s\n" "${MIRROR_STORAGE}wsl"
-  sudo mkdir -p "${MIRROR_STORAGE}wsl"
-  printf "created-> %s\n" "${MIRROR_STORAGE}wsl"
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_CORE}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE}"
  fi
 
- ## Deprecated
+ ## "${MIRROR_STORAGE}${BRANCH_CORE_STAGING}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_CORE_STAGING}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE_STAGING}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE_STAGING}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_CORE_STAGING}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE_STAGING}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_CORE_TESTING}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_CORE_TESTING}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE_TESTING}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE_TESTING}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_CORE_TESTING}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_CORE_TESTING}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_EXTRA}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_EXTRA}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_EXTRA}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_EXTRA_STAGING}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_EXTRA_STAGING}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA_STAGING}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA_STAGING}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_EXTRA_STAGING}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA_STAGING}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_EXTRA_TESTING}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_EXTRA_TESTING}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA_TESTING}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA_TESTING}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_EXTRA_TESTING}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_EXTRA_TESTING}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_GNOME_UNSTABLE}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_GNOME_UNSTABLE}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_GNOME_UNSTABLE}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_GNOME_UNSTABLE}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_GNOME_UNSTABLE}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_GNOME_UNSTABLE}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_IMAGES_LATEST}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_IMAGES_LATEST}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_IMAGES_LATEST}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_IMAGES_LATEST}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_IMAGES_LATEST}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_IMAGES_LATEST}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_ISO_LATEST}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_ISO_LATEST}" ]; then
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_ISO_LATEST}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_ISO_LATEST}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_ISO_LATEST}"
+ else
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_ISO_LATEST}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_KDE_UNSTABLE}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_KDE_UNSTABLE}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_KDE_UNSTABLE}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_KDE_UNSTABLE}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_KDE_UNSTABLE}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_KDE_UNSTABLE}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_MULTILIB}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_MULTILIB}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_MULTILIB}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_MULTILIB_STAGING}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_MULTILIB_STAGING}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB_STAGING}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB_STAGING}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_MULTILIB_STAGING}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB_STAGING}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_MULTILIB_TESTING}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_MULTILIB_TESTING}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB_TESTING}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB_TESTING}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_MULTILIB_TESTING}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_MULTILIB_TESTING}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_POOL}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_POOL}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_POOL}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_POOL}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_POOL}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_POOL}"
+ fi
+
+ ## "${MIRROR_STORAGE}${BRANCH_WSL}"
+ if [ -d "${MIRROR_STORAGE}${BRANCH_WSL}" ]; then
+  printf "already exists, skipping-> %s\n" "${MIRROR_STORAGE}${BRANCH_WSL}"
+ else
+  printf "creating-> %s\n" "${MIRROR_STORAGE}${BRANCH_WSL}"
+  sudo mkdir -p "${MIRROR_STORAGE}${BRANCH_WSL}"
+  printf "created-> %s\n" "${MIRROR_STORAGE}${BRANCH_WSL}"
+ fi
+
+ ## Deprecated (2026)
+
  #sudo mkdir -p "${MIRROR_STORAGE}"community/os/x86_64
  #sudo mkdir -p "${MIRROR_STORAGE}"community-staging/os/x86_64
  #sudo mkdir -p "${MIRROR_STORAGE}"community-testing/os/x86_64
@@ -478,14 +514,10 @@ run_operation_sync_mirror() {
  sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_MULTILIB_TESTING}" "${MIRROR_STORAGE}${BRANCH_MULTILIB_TESTING}"
  ## pool
  sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_POOL}" "${MIRROR_STORAGE}${BRANCH_POOL}"
- ## staging
- sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_STAGING}" "${MIRROR_STORAGE}${BRANCH_STAGING}"
- ## testing
- sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_TESTING}" "${MIRROR_STORAGE}${BRANCH_TESTING}"
- ## testing
+ ## wsl
  sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_WSL}" "${MIRROR_STORAGE}${BRANCH_WSL}"
 
- ## Deprecated
+ ## Deprecated (2026)
 
  ## community
  #sudo rsync -av --delete "${MIRROR_LOCATION_PRIMARY}${BRANCH_COMMUNITY}" "${MIRROR_STORAGE}${BRANCH_COMMUNITY}"
@@ -493,6 +525,10 @@ run_operation_sync_mirror() {
  #sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_COMMUNITY_STAGING}" "${MIRROR_STORAGE}${BRANCH_COMMUNITY_STAGING}"
  ## community-testing
  #sudo rsync -av --delete "${MIRROR_LOCATION_PRIMARY}${BRANCH_COMMUNITY_TESTING}" "${MIRROR_STORAGE}${BRANCH_COMMUNITY_TESTING}"
+ ## staging
+ #sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_STAGING}" "${MIRROR_STORAGE}${BRANCH_STAGING}"
+ ## testing
+ #sudo rsync -av --delete "${MIRROR_LOCATION_SECONDARY}${BRANCH_TESTING}" "${MIRROR_STORAGE}${BRANCH_TESTING}"
 }
 
 run_operation_time_stamp() {
